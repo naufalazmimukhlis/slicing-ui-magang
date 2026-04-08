@@ -1,26 +1,199 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: var(--font-nunito);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #F5F6FA;
+  --foreground: #202224;
+  --primary: #4880FF;
+  --primary-light: #4880FF20;
+  --success: #00B69B;
+  --danger: #F93C65;
+  --warning: #FEC53D;
+  --purple: #8280FF;
+  --orange: #FF9066;
+  --green: #4AD991;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Custom Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #E2E8F0;
+  border-radius: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #CBD5E1;
+}
+
+/* Sidebar active item */
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #202224;
+  opacity: 0.6;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  text-decoration: none;
+}
+.sidebar-item:hover {
+  opacity: 1;
+  background-color: #F5F6FA;
+}
+.sidebar-item.active {
+  background-color: var(--primary);
+  color: white;
+  opacity: 1;
+}
+.sidebar-item.active svg {
+  color: white;
+}
+
+/* Auth background circles */
+.auth-circle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Table styles */
+.dashstack-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.dashstack-table thead th {
+  background-color: #F1F4F9;
+  padding: 14px 20px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 700;
+  color: #202224;
+  border: none;
+}
+.dashstack-table thead th:first-child {
+  border-radius: 8px 0 0 8px;
+}
+.dashstack-table thead th:last-child {
+  border-radius: 0 8px 8px 0;
+}
+.dashstack-table tbody td {
+  padding: 16px 20px;
+  font-size: 14px;
+  color: #202224;
+  border-bottom: 1px solid #F1F4F9;
+  font-weight: 600;
+}
+.dashstack-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Status badges */
+.badge {
+  padding: 4px 16px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-block;
+  text-align: center;
+}
+.badge-delivered {
+  background-color: #00B69B20;
+  color: #00B69B;
+}
+.badge-pending {
+  background-color: #FEC53D20;
+  color: #E5A400;
+}
+.badge-rejected {
+  background-color: #F93C6520;
+  color: #F93C65;
+}
+
+/* Pricing card */
+.pricing-card {
+  background: white;
+  border-radius: 20px;
+  padding: 40px 32px;
+  text-align: center;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+.pricing-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(72, 128, 255, 0.1);
+}
+.pricing-card.featured {
+  border-color: var(--primary);
+  position: relative;
+}
+
+/* Calendar */
+.calendar-day {
+  width: 100%;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.calendar-day:hover {
+  background-color: #F5F6FA;
+}
+.calendar-day.today {
+  background-color: var(--primary);
+  color: white;
+}
+.calendar-day.other-month {
+  opacity: 0.3;
+}
+
+/* Todo checkbox */
+.todo-check {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  border: 2px solid #D5D5D5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+}
+.todo-check.checked {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+/* Recharts responsive */
+.recharts-wrapper {
+  font-family: var(--font-nunito), sans-serif !important;
 }
