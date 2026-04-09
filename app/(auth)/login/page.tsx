@@ -9,37 +9,30 @@ export default function LoginPage() {
   const [showPass, setShowPass] = useState(false);
 
   return (
-    <div className="bg-white rounded-[24px] shadow-2xl p-10">
-      {/* Logo */}
-      <div className="text-center mb-8">
-        <h1 className="text-[26px] font-bold text-[#202224]">
-          Dash<span className="text-[#4880FF]">Stack</span>
-        </h1>
-      </div>
-
-      <h2 className="text-[28px] font-extrabold text-[#202224] text-center mb-2">Login to Account</h2>
-      <p className="text-[14px] text-gray-400 font-semibold text-center mb-8">
-        Please enter your email and password to continue
+    <div className="animate-fade-in">
+      <h2 className="text-[30px] font-black text-[#202224] text-center mb-2 tracking-tighter">Welcome Back!</h2>
+      <p className="caption text-gray-400 font-bold text-center mb-10 uppercase tracking-widest">
+        Please sign in to your admin account
       </p>
 
-      <form className="flex flex-col gap-5" onSubmit={(e) => e.preventDefault()}>
+      <form className="flex flex-col gap-6" onSubmit={(e) => e.preventDefault()}>
         {/* Email */}
         <div>
-          <label className="text-[13px] font-bold text-[#202224] mb-2 block">Email address:</label>
+          <label className="caption mb-2 block font-black uppercase tracking-widest text-gray-400">Email Address</label>
           <input
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="esteban_schiller@gmail.com"
-            className="w-full bg-[#F5F6FA] border border-gray-200 rounded-xl px-4 py-3.5 text-[14px] font-semibold text-[#202224] placeholder:text-gray-400 focus:outline-none focus:border-[#4880FF] transition-colors"
+            placeholder="admin@dashstack.com"
+            className="w-full bg-[#F5F6FA] border-2 border-transparent rounded-xl px-5 py-4 text-[14px] font-bold text-[#202224] focus:outline-none focus:border-[#4880FF] transition-all"
           />
         </div>
 
         {/* Password */}
         <div>
           <div className="flex items-center justify-between mb-2">
-            <label className="text-[13px] font-bold text-[#202224]">Password</label>
-            <Link href="#" className="text-[13px] font-semibold text-[#4880FF] hover:underline">Forget Password?</Link>
+            <label className="caption font-black uppercase tracking-widest text-gray-400">Security Password</label>
+            <Link href="#" className="text-[12px] font-bold text-[#4880FF] hover:underline">Forgot Key?</Link>
           </div>
           <div className="relative">
             <input
@@ -47,49 +40,49 @@ export default function LoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="w-full bg-[#F5F6FA] border border-gray-200 rounded-xl px-4 py-3.5 pr-12 text-[14px] font-semibold text-[#202224] focus:outline-none focus:border-[#4880FF] transition-colors"
+              className="w-full bg-[#F5F6FA] border-2 border-transparent rounded-xl px-5 py-4 pr-12 text-[14px] font-bold text-[#202224] focus:outline-none focus:border-[#4880FF] transition-all"
             />
-            <button type="button" onClick={() => setShowPass(!showPass)} className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600">
+            <button type="button" onClick={() => setShowPass(!showPass)} className="absolute right-5 top-1/2 -translate-y-1/2 text-gray-300 hover:text-[#4880FF] transition-colors">
               <i className={`fas ${showPass ? "fa-eye-slash" : "fa-eye"} text-[16px]`}></i>
             </button>
           </div>
         </div>
 
         {/* Remember Me */}
-        <label className="flex items-center gap-3 cursor-pointer">
+        <label className="flex items-center gap-3 cursor-pointer group">
           <div
             onClick={() => setRemember(!remember)}
-            className={`w-5 h-5 rounded flex items-center justify-center border-2 transition-colors ${remember ? "bg-[#4880FF] border-[#4880FF]" : "border-gray-300"}`}
+            className={`w-6 h-6 rounded-lg flex items-center justify-center border-2 transition-all ${remember ? "bg-[#4880FF] border-[#4880FF] shadow-lg shadow-blue-500/20" : "border-gray-200 group-hover:border-[#4880FF]"}`}
           >
-            {remember && <i className="fas fa-check text-white text-[10px]"></i>}
+            {remember && <i className="fas fa-check text-white text-[12px]"></i>}
           </div>
-          <span className="text-[13px] font-semibold text-[#202224]">Remember Me</span>
+          <span className="text-[14px] font-bold text-[#202224]">Keep me logged in for 30 days</span>
         </label>
 
         {/* Sign In Button */}
         <button
           type="submit"
-          className="w-full bg-[#4880FF] text-white py-4 rounded-xl font-bold text-[15px] hover:bg-[#3b6fe0] transition-colors shadow-lg shadow-[#4880FF40] mt-2"
+          className="btn btn-primary w-full h-[58px] text-[16px] uppercase tracking-[0.2em] shadow-xl shadow-blue-500/20 mt-4"
         >
-          Sign In
+          Access Dashboard
         </button>
 
         {/* Divider */}
-        <div className="flex items-center gap-4">
-          <div className="flex-1 h-px bg-gray-200"></div>
-          <span className="text-[12px] font-semibold text-gray-400">or continue with</span>
-          <div className="flex-1 h-px bg-gray-200"></div>
+        <div className="flex items-center gap-6 my-2">
+          <div className="flex-1 h-px bg-gray-100"></div>
+          <span className="caption font-bold text-gray-300">OR</span>
+          <div className="flex-1 h-px bg-gray-100"></div>
         </div>
 
         {/* Google */}
-        <button type="button" className="w-full border-2 border-gray-200 py-3.5 rounded-xl font-bold text-[14px] text-[#202224] flex items-center justify-center gap-3 hover:border-[#4880FF] transition-colors">
-          <svg width="18" height="18" viewBox="0 0 18 18"><path fill="#4285F4" d="M16.51 8H8.98v3h4.3c-.18 1-.74 1.48-1.6 2.04v2.01h2.6a7.8 7.8 0 002.38-5.88c0-.57-.05-.66-.15-1.18z"/><path fill="#34A853" d="M8.98 17c2.16 0 3.97-.72 5.3-1.94l-2.6-2a4.8 4.8 0 01-7.18-2.54H1.83v2.07A8 8 0 008.98 17z"/><path fill="#FBBC05" d="M4.5 10.52a4.8 4.8 0 010-3.04V5.41H1.83a8 8 0 000 7.18l2.67-2.07z"/><path fill="#EA4335" d="M8.98 4.18c1.17 0 2.23.4 3.06 1.2l2.3-2.3A8 8 0 001.83 5.4L4.5 7.49a4.77 4.77 0 014.48-3.3z"/></svg>
+        <button type="button" className="btn btn-secondary w-full h-[54px] border-2 border-gray-100 hover:border-[#4880FF] text-[14px] flex items-center justify-center gap-3">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" className="w-5 h-5" alt="Google" />
           Continue with Google
         </button>
 
-        <p className="text-center text-[13px] font-semibold text-gray-400">
-          Don&apos;t have an account?{" "}
-          <Link href="/signup" className="text-[#4880FF] font-bold hover:underline">Create Account</Link>
+        <p className="text-center text-[14px] font-bold text-gray-400 mt-4">
+          Need a new account?{" "}
+          <Link href="/signup" className="text-[#4880FF] underline underline-offset-4 hover:opacity-80 transition-opacity">Create One Now</Link>
         </p>
       </form>
     </div>

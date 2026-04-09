@@ -40,48 +40,62 @@ export default function CalendarPage() {
   for (let d = 1; d <= remaining; d++) cells.push({ day: d, current: false });
 
   return (
-    <div className="pb-10">
-      <div className="mb-6">
-        <h2 className="text-[28px] font-bold text-[#202224] tracking-tight">Calender</h2>
+    <div className="pb-10 animate-fade-in">
+      <div className="mb-8 flex items-center justify-between">
+        <h1 className="h1">Calendar</h1>
+        <button className="btn btn-primary px-8">
+            <i className="fas fa-plus mr-2 text-[12px]"></i> Create New Event
+        </button>
       </div>
-      <div className="bg-white rounded-[20px] shadow-sm p-6">
+
+      <div className="card shadow-lg border border-[#E0E0E0] p-8">
         {/* Header */}
-        <div className="flex items-center justify-between mb-6">
-          <h3 className="text-[18px] font-bold text-[#202224]">{MONTHS[month]} {year}</h3>
-          <div className="flex items-center gap-2">
-            <button onClick={prevMonth} className="w-9 h-9 flex items-center justify-center rounded-xl bg-[#F5F6FA] hover:bg-[#4880FF] hover:text-white transition-colors">
+        <div className="flex items-center justify-between mb-10">
+          <h2 className="text-[22px] font-bold text-[#202224] tracking-tight">{MONTHS[month]} {year}</h2>
+          <div className="flex items-center gap-3">
+            <button onClick={prevMonth} className="w-10 h-10 flex items-center justify-center rounded-xl bg-[#F5F6FA] hover:bg-[#4880FF] hover:text-white transition-all shadow-sm">
               <i className="fas fa-chevron-left text-[12px]"></i>
             </button>
-            <button onClick={nextMonth} className="w-9 h-9 flex items-center justify-center rounded-xl bg-[#F5F6FA] hover:bg-[#4880FF] hover:text-white transition-colors">
+            <button onClick={nextMonth} className="w-10 h-10 flex items-center justify-center rounded-xl bg-[#F5F6FA] hover:bg-[#4880FF] hover:text-white transition-all shadow-sm">
               <i className="fas fa-chevron-right text-[12px]"></i>
             </button>
           </div>
         </div>
 
-        {/* Day Headers */}
-        <div className="grid grid-cols-7 mb-2">
-          {DAYS.map((d) => (
-            <div key={d} className="text-center text-[13px] font-bold text-[#202224] opacity-40 py-2">{d}</div>
-          ))}
-        </div>
-
         {/* Calendar Grid */}
-        <div className="grid grid-cols-7 gap-1">
+        <div className="grid grid-cols-7 border-l border-t border-[#F1F4F9]">
+          {/* Day Headers */}
+          {DAYS.map((d) => (
+            <div key={d} className="text-center py-4 bg-[#F5F6FA] border-r border-b border-[#F1F4F9]">
+              <span className="text-[12px] font-black text-[#202224] opacity-40 uppercase tracking-widest">{d}</span>
+            </div>
+          ))}
+
+          {/* Cells */}
           {cells.map((cell, i) => {
             const key = `${year}-${month + 1}-${cell.day}`;
             const ev = cell.current ? events[key] : null;
             const isToday = cell.current && cell.day === today && month === now.getMonth() && year === now.getFullYear();
 
             return (
-              <div key={i} className={`min-h-[80px] p-2 rounded-xl border transition-colors ${cell.current ? "border-transparent hover:border-[#4880FF20] hover:bg-[#F5F6FA]" : "border-transparent"}`}>
-                <div className={`w-8 h-8 flex items-center justify-center rounded-full text-[13px] font-bold mb-1 ${isToday ? "bg-[#4880FF] text-white" : cell.current ? "text-[#202224]" : "text-gray-300"}`}>
-                  {cell.day}
+              <div key={i} className={`min-h-[140px] p-3 border-r border-b border-[#F1F4F9] transition-all hover:bg-gray-50 group ${cell.current ? "" : "bg-gray-50/30"}`}>
+                <div className="flex justify-between items-start mb-2">
+                    <span className={`w-8 h-8 flex items-center justify-center rounded-lg text-[14px] font-bold transition-all ${isToday ? "bg-[#4880FF] text-white shadow-lg shadow-blue-500/20" : cell.current ? "text-[#202224]" : "text-gray-300"}`}>
+                    {cell.day}
+                    </span>
+                    {cell.current && (
+                        <button className="opacity-0 group-hover:opacity-100 transition-opacity w-6 h-6 rounded flex items-center justify-center text-gray-400 hover:text-[#4880FF]">
+                            <i className="fas fa-plus text-[10px]"></i>
+                        </button>
+                    )}
                 </div>
-                {ev && ev.map((e, j) => (
-                  <div key={j} className="text-[10px] font-bold px-2 py-0.5 rounded-md mb-0.5 truncate text-white" style={{ backgroundColor: e.color }}>
-                    {e.title}
-                  </div>
-                ))}
+                <div className="flex flex-col gap-1.5">
+                    {ev && ev.map((e, j) => (
+                        <div key={j} className="text-[11px] font-bold px-3 py-1.5 rounded-lg truncate shadow-sm text-white" style={{ backgroundColor: e.color }}>
+                            {e.title}
+                        </div>
+                    ))}
+                </div>
               </div>
             );
           })}

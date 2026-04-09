@@ -15,10 +15,10 @@ const data = [
 ];
 
 const statusStyle: Record<string, string> = {
-  Completed: "badge badge-delivered",
-  Processing: "badge badge-pending",
-  Rejected: "badge badge-rejected",
-  "On Hold": "badge bg-blue-100 text-blue-600",
+  Completed: "badge badge-success",
+  Processing: "badge badge-warning",
+  Rejected: "badge badge-danger",
+  "On Hold": "badge badge-info",
 };
 
 type SortKey = "id" | "name" | "date" | "status";
@@ -45,63 +45,80 @@ export default function TablePage() {
   );
 
   return (
-    <div className="pb-10">
-      <div className="mb-6">
-        <h2 className="text-[28px] font-bold text-[#202224] tracking-tight">Table</h2>
+    <div className="pb-10 animate-fade-in">
+      <div className="mb-8">
+        <h1 className="h1">Data Tables</h1>
       </div>
-      <div className="bg-white rounded-[20px] shadow-sm p-6">
-        <div className="flex items-center justify-between mb-6 flex-wrap gap-3">
-          <div className="relative">
-            <i className="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
-            <input type="text" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} className="pl-9 pr-4 py-2.5 bg-[#F5F6FA] border border-gray-200 rounded-lg text-[13px] focus:outline-none focus:border-[#4880FF] w-64" />
+
+      <div className="card shadow-lg border border-[#E0E0E0]">
+        <div className="flex items-center justify-between mb-8 flex-wrap gap-4 px-2">
+          <div className="relative min-w-[320px]">
+            <i className="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+            <input 
+              type="text" 
+              placeholder="Search table data..." 
+              value={search} 
+              onChange={(e) => setSearch(e.target.value)} 
+              className="w-full pl-11 pr-4 py-2.5 bg-[#F5F6FA] border border-dash-border rounded-xl text-[14px] focus:outline-none focus:border-[#4880FF] transition-all" 
+            />
           </div>
           <div className="flex items-center gap-3">
             {selected.length > 0 && (
-              <button className="px-4 py-2.5 bg-[#F93C6520] text-[#F93C65] font-bold rounded-xl text-[13px]">
-                Delete ({selected.length})
+              <button className="btn bg-red-50 text-red-500 border border-red-100 px-5 py-2 h-auto text-[13px]">
+                Bulk Delete ({selected.length})
               </button>
             )}
-            <button className="bg-[#4880FF] text-white px-5 py-2.5 rounded-xl font-bold text-[13px] flex items-center gap-2 hover:bg-[#3b6fe0] transition-colors">
-              <i className="fas fa-download"></i> Export
+            <button className="btn btn-secondary px-6">
+              <i className="fas fa-file-export mr-2"></i> Export Data
             </button>
           </div>
         </div>
 
-        <div className="overflow-x-auto">
-          <table className="dashstack-table">
+        <div className="overflow-x-auto rounded-xl border border-[#F1F4F9]">
+          <table className="dashstack-table w-full">
             <thead>
-              <tr>
-                <th className="w-10">
-                  <input type="checkbox" className="w-4 h-4 cursor-pointer accent-[#4880FF]" checked={selected.length === filtered.length && filtered.length > 0} onChange={toggleAll} />
+              <tr className="bg-gray-50/50">
+                <th className="w-[60px] text-center">
+                  <input 
+                    type="checkbox" 
+                    className="w-4 h-4 cursor-pointer accent-[#4880FF] rounded" 
+                    checked={selected.length === filtered.length && filtered.length > 0} 
+                    onChange={toggleAll} 
+                  />
                 </th>
                 <th className="cursor-pointer select-none" onClick={() => toggleSort("id")}>ID <SortIcon k="id" /></th>
-                <th className="cursor-pointer select-none" onClick={() => toggleSort("name")}>Name <SortIcon k="name" /></th>
-                <th>Address</th>
-                <th className="cursor-pointer select-none" onClick={() => toggleSort("date")}>Date <SortIcon k="date" /></th>
-                <th>Type</th>
+                <th className="cursor-pointer select-none" onClick={() => toggleSort("name")}>Full Name <SortIcon k="name" /></th>
+                <th>Mailing Address</th>
+                <th className="cursor-pointer select-none" onClick={() => toggleSort("date")}>Order Date <SortIcon k="date" /></th>
+                <th>Category</th>
                 <th className="cursor-pointer select-none" onClick={() => toggleSort("status")}>Status <SortIcon k="status" /></th>
-                <th>Action</th>
+                <th className="text-center">Action</th>
               </tr>
             </thead>
             <tbody>
               {filtered.map((row, i) => (
-                <tr key={i} className={selected.includes(row.id) ? "bg-[#4880FF08]" : ""}>
-                  <td>
-                    <input type="checkbox" className="w-4 h-4 cursor-pointer accent-[#4880FF]" checked={selected.includes(row.id)} onChange={() => toggleOne(row.id)} />
+                <tr key={i} className={`hover:bg-gray-50/50 transition-colors ${selected.includes(row.id) ? "bg-[#4880FF]/5" : ""}`}>
+                  <td className="text-center">
+                    <input 
+                        type="checkbox" 
+                        className="w-4 h-4 cursor-pointer accent-[#4880FF] rounded" 
+                        checked={selected.includes(row.id)} 
+                        onChange={() => toggleOne(row.id)} 
+                    />
                   </td>
                   <td className="text-[#4880FF] font-bold">#{row.id}</td>
-                  <td>{row.name}</td>
-                  <td className="opacity-60">{row.address}</td>
-                  <td className="opacity-60">{row.date}</td>
-                  <td>{row.type}</td>
+                  <td className="font-bold text-[#202224]">{row.name}</td>
+                  <td className="body-m">{row.address}</td>
+                  <td className="body-m">{row.date}</td>
+                  <td className="font-bold text-[#202224]">{row.type}</td>
                   <td><span className={statusStyle[row.status]}>{row.status}</span></td>
                   <td>
-                    <div className="flex items-center gap-2">
-                      <button className="w-8 h-8 flex items-center justify-center hover:bg-[#4880FF20] rounded-lg transition-colors">
-                        <i className="fas fa-pen text-[#4880FF] text-sm"></i>
+                    <div className="flex items-center justify-center gap-3">
+                      <button title="Edit" className="w-8 h-8 flex items-center justify-center bg-gray-50 hover:bg-[#4880FF] hover:text-white rounded-lg transition-all text-gray-400">
+                        <i className="fas fa-edit text-xs"></i>
                       </button>
-                      <button className="w-8 h-8 flex items-center justify-center hover:bg-[#F93C6520] rounded-lg transition-colors">
-                        <i className="fas fa-trash text-[#F93C65] text-sm"></i>
+                      <button title="Archive" className="w-8 h-8 flex items-center justify-center bg-gray-50 hover:bg-gray-800 hover:text-white rounded-lg transition-all text-gray-400">
+                        <i className="fas fa-archive text-xs"></i>
                       </button>
                     </div>
                   </td>
@@ -111,11 +128,11 @@ export default function TablePage() {
           </table>
         </div>
 
-        <div className="flex items-center justify-between mt-6">
-          <p className="text-[13px] text-gray-400 font-semibold">Showing {filtered.length} of {data.length} records</p>
+        <div className="flex flex-col sm:flex-row items-center justify-between mt-10 gap-4">
+          <p className="caption">Showing {filtered.length} of {data.length} records</p>
           <div className="flex items-center gap-2">
             {[1, 2, 3, "...", 10].map((p, i) => (
-              <button key={i} className={`w-8 h-8 rounded-lg text-[13px] font-bold transition-colors ${p === 1 ? "bg-[#4880FF] text-white" : "text-[#202224] opacity-60 hover:bg-[#F5F6FA]"}`}>{p}</button>
+              <button key={i} className={`w-9 h-9 rounded-lg text-sm font-bold transition-all ${p === 1 ? "bg-[#4880FF] text-white shadow-lg shadow-blue-500/10" : "bg-white border border-dash-border text-[#202224] hover:bg-gray-50"}`}>{p}</button>
             ))}
           </div>
         </div>

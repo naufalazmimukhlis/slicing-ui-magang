@@ -36,50 +36,65 @@ export default function PricingPage() {
   const [yearly, setYearly] = useState(false);
 
   return (
-    <div className="pb-10">
-      <div className="mb-6">
-        <h2 className="text-[28px] font-bold text-[#202224] tracking-tight">Pricing</h2>
+    <div className="pb-10 animate-fade-in">
+      <div className="mb-8">
+        <h1 className="h1">Pricing</h1>
       </div>
 
       {/* Toggle */}
-      <div className="flex items-center justify-center gap-4 mb-10">
-        <span className={`text-[14px] font-bold ${!yearly ? "text-[#202224]" : "text-gray-400"}`}>Monthly</span>
-        <button
-          onClick={() => setYearly(!yearly)}
-          className={`w-14 h-7 rounded-full transition-colors relative ${yearly ? "bg-[#4880FF]" : "bg-gray-300"}`}
-        >
-          <div className={`absolute top-0.5 w-6 h-6 bg-white rounded-full shadow transition-transform ${yearly ? "translate-x-7" : "translate-x-0.5"}`} />
-        </button>
-        <span className={`text-[14px] font-bold ${yearly ? "text-[#202224]" : "text-gray-400"}`}>Yearly</span>
-        {yearly && <span className="bg-[#4AD99120] text-[#4AD991] text-[12px] font-bold px-3 py-1 rounded-full">Save 17%</span>}
+      <div className="flex flex-col items-center justify-center gap-6 mb-12">
+        <div className="flex items-center gap-4">
+            <span className={`text-[15px] font-bold ${!yearly ? "text-[#202224]" : "text-gray-400"}`}>Monthly</span>
+            <button
+            onClick={() => setYearly(!yearly)}
+            className={`w-14 h-7 rounded-full transition-all relative ${yearly ? "bg-[#4880FF]" : "bg-gray-300"}`}
+            >
+            <div className={`absolute top-0.5 w-6 h-6 bg-white rounded-full shadow-lg transition-transform ${yearly ? "translate-x-7" : "translate-x-0.5"}`} />
+            </button>
+            <span className={`text-[15px] font-bold ${yearly ? "text-[#202224]" : "text-gray-400"}`}>Yearly</span>
+        </div>
+        {yearly && (
+            <span className="bg-[#4AD99120] text-[#00B69B] text-[12px] font-extrabold px-4 py-1.5 rounded-full border border-emerald-100 shadow-sm animate-bounce">
+                Special Offer: Save 17% via Yearly Billing
+            </span>
+        )}
       </div>
 
       {/* Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
         {plans.map((plan, i) => (
-          <div key={i} className={`pricing-card relative ${plan.featured ? "featured shadow-xl" : "shadow-sm"}`}>
+          <div key={i} className={`card flex flex-col items-center text-center p-10 hover:shadow-2xl hover:scale-[1.02] transition-all duration-300 border-2 ${plan.featured ? "border-[#4880FF] bg-white" : "border-transparent bg-white shadow-sm"}`}>
             {plan.featured && (
-              <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#4880FF] text-white text-[11px] font-bold px-4 py-1 rounded-full">
-                Most Popular
+              <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#4880FF] text-white text-[11px] font-black uppercase tracking-widest px-6 py-1.5 rounded-full shadow-lg">
+                Recommended
               </div>
             )}
-            <h3 className="text-[16px] font-bold text-[#202224] mb-2">{plan.name}</h3>
-            <p className="text-[12px] text-gray-400 font-semibold mb-4">Monthly Charge</p>
-            <div className="text-[40px] font-extrabold text-[#4880FF] mb-6">
-              {yearly ? plan.price.yearly : plan.price.monthly}
+            <h3 className="h2 mb-2">{plan.name}</h3>
+            <p className="caption mb-10 text-gray-400 font-bold uppercase tracking-widest">Pricing Plan</p>
+            
+            <div className="flex items-start justify-center gap-1 mb-10 group">
+                <span className="text-[20px] font-bold text-[#4880FF] mt-2">$</span>
+                <span className="text-[52px] font-bold text-[#4880FF] leading-none tracking-tight group-hover:scale-110 transition-transform">
+                   {yearly ? plan.price.yearly.replace("$", "") : plan.price.monthly.replace("$", "")}
+                </span>
             </div>
-            <div className="border-t border-gray-100 pt-6 flex flex-col gap-3 mb-6">
+
+            <div className="w-full border-t border-[#E0E0E0] pt-10 flex flex-col gap-5 mb-10">
               {plan.features.map((f, j) => (
-                <div key={j} className={`flex items-center gap-3 text-[13px] font-semibold ${f.startsWith("No") ? "text-gray-400 line-through" : "text-[#202224]"}`}>
-                  <i className={`fas ${f.startsWith("No") ? "fa-times text-gray-300" : "fa-check text-[#4AD991]"} text-[12px] w-4`}></i>
-                  {f.replace("No ", "")}
+                <div key={j} className={`flex items-center gap-4 text-[14px] font-bold ${f.startsWith("No") ? "text-gray-300 line-through opacity-50" : "text-[#202224]"}`}>
+                  <div className={`w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 ${f.startsWith("No") ? "bg-gray-100" : "bg-emerald-50 text-emerald-500"}`}>
+                    <i className={`fas ${f.startsWith("No") ? "fa-times" : "fa-check"} text-[10px]`}></i>
+                  </div>
+                  <span className="flex-1 text-left">{f.replace("No ", "")}</span>
                 </div>
               ))}
             </div>
-            <button className={`w-full py-3 rounded-xl font-bold text-[14px] transition-all ${plan.featured ? "bg-[#4880FF] text-white hover:bg-[#3b6fe0]" : "border-2 border-[#4880FF] text-[#4880FF] hover:bg-[#4880FF] hover:text-white"}`}>
+
+            <button className={`btn w-full h-[52px] text-[15px] font-bold uppercase tracking-widest transition-all ${plan.featured ? "btn-primary shadow-xl shadow-blue-500/20" : "bg-white border-2 border-[#4880FF] text-[#4880FF] hover:bg-[#4880FF] hover:text-white"}`}>
               {plan.cta}
             </button>
-            <p className="text-[11px] text-gray-400 mt-3 font-semibold">Start Your 30 Day Free Trial</p>
+            
+            <p className="caption mt-6 font-bold cursor-pointer hover:text-[#4880FF] transition-colors underline underline-offset-4">Terms & Conditions</p>
           </div>
         ))}
       </div>

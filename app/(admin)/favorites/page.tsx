@@ -15,35 +15,46 @@ export default function FavoritesPage() {
   const toggle = (i: number) => setFavs((f) => f.includes(i) ? f.filter((x) => x !== i) : [...f, i]);
 
   return (
-    <div className="pb-10">
-      <div className="mb-6">
-        <h2 className="text-[28px] font-bold text-[#202224] tracking-tight">Favorites</h2>
+    <div className="pb-10 animate-fade-in">
+      <div className="mb-8">
+        <h1 className="h1">Favorites</h1>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {favProducts.map((item, i) => (
-          <div key={i} className="bg-white p-6 rounded-[20px] shadow-sm relative group hover:shadow-md transition-shadow">
+          <div key={i} className="card relative group">
             <button
               onClick={() => toggle(i)}
-              className={`absolute top-5 right-5 text-[20px] transition-colors ${favs.includes(i) ? "text-red-500" : "text-gray-200 hover:text-red-400"}`}
+              className={`absolute top-6 right-6 text-[20px] transition-all hover:scale-110 ${favs.includes(i) ? "text-red-500" : "text-gray-200 hover:text-red-400"}`}
             >
               <i className={`${favs.includes(i) ? "fas" : "far"} fa-heart`}></i>
             </button>
-            <div className="flex items-center justify-center h-44 mb-5">
-              <img src={item.img} alt={item.name} className="h-full w-full object-contain drop-shadow-lg transition-transform group-hover:scale-105" onError={(e) => { (e.target as HTMLImageElement).src = "https://via.placeholder.com/200?text=Product"; }} />
+
+            <div className="relative flex items-center justify-center h-48 mb-6 overflow-hidden rounded-xl bg-gray-50 px-4">
+              <img 
+                src={item.img} 
+                alt={item.name} 
+                className="max-h-full max-w-full object-contain transition-transform duration-500 group-hover:scale-110" 
+              />
             </div>
-            <p className="text-[12px] font-semibold text-[#4880FF] mb-1">{item.category}</p>
-            <h4 className="text-[16px] font-bold text-[#202224] mb-1 truncate">{item.name}</h4>
-            <p className="text-[#4880FF] font-extrabold text-[15px] mb-3">{item.price}</p>
-            <div className="flex items-center gap-2 mb-5">
-              <div className="flex text-orange-400 text-[11px] gap-0.5">
+
+            <div className="space-y-1">
+              <p className="caption text-[#4880FF] uppercase tracking-widest">{item.category}</p>
+              <h4 className="h3 line-clamp-1">{item.name}</h4>
+              <p className="text-[#4880FF] font-bold text-[18px] mt-1">{item.price}</p>
+            </div>
+
+            <div className="flex items-center gap-2 mt-3 mb-6">
+              <div className="flex text-orange-400 text-[12px] gap-0.5">
                 {[...Array(5)].map((_, j) => (
                   <i key={j} className={`fas fa-star ${j >= item.rating ? "text-gray-200" : ""}`}></i>
                 ))}
               </div>
-              <span className="text-[12px] font-semibold text-gray-400">({item.reviews})</span>
+              <span className="caption">({item.reviews} reviews)</span>
             </div>
-            <button className="w-full py-2.5 bg-[#F5F6FA] text-[#202224] font-bold rounded-xl text-[13px] hover:bg-[#4880FF] hover:text-white transition-colors">
-              Edit Product
+
+            <button className="btn btn-secondary w-full py-3 h-auto border-[#E0E0E0] hover:bg-[#4880FF] hover:text-white transition-all font-bold">
+              View Product
             </button>
           </div>
         ))}

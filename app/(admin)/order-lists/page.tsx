@@ -14,10 +14,10 @@ const orders = [
 ];
 
 const statusStyle: Record<string, string> = {
-  Completed: "badge badge-delivered",
-  Processing: "badge badge-pending",
-  Rejected: "badge badge-rejected",
-  "On Hold": "badge bg-blue-100 text-blue-600",
+  Completed: "badge badge-success",
+  Processing: "badge badge-warning",
+  Rejected: "badge badge-danger",
+  "On Hold": "badge badge-info",
 };
 
 export default function OrderListsPage() {
@@ -33,69 +33,114 @@ export default function OrderListsPage() {
   });
 
   return (
-    <div className="pb-10">
-      <div className="mb-6">
-        <h2 className="text-[28px] font-bold text-[#202224] tracking-tight">Order Lists</h2>
+    <div className="pb-10 animate-fade-in">
+      <div className="mb-8">
+        <h1 className="h1">Order Lists</h1>
       </div>
-      <div className="bg-white rounded-[20px] shadow-sm p-6">
-        {/* Filters */}
-        <div className="flex flex-wrap items-center gap-3 mb-6">
-          <div className="flex items-center gap-2 text-[13px] font-bold text-[#202224] opacity-60">
-            <i className="fas fa-filter"></i>
-            <span>Filter By</span>
+
+      <div className="card">
+        {/* Filters Header */}
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
+          <div className="flex flex-wrap items-center gap-4">
+            <div className="flex items-center gap-3 bg-[#F5F6FA] px-4 py-2.5 rounded-xl border border-dash-border">
+                <i className="fas fa-filter text-gray-400 text-sm"></i>
+                <span className="text-[14px] font-bold text-[#202224]">Filter By</span>
+            </div>
+            <select 
+              value={typeFilter} 
+              onChange={(e) => setTypeFilter(e.target.value)} 
+              className="bg-white border border-dash-border rounded-xl text-[14px] font-bold px-5 py-2.5 focus:outline-none focus:border-[#4880FF] transition-all cursor-pointer"
+            >
+              <option value="All">All Types</option>
+              {["Electric", "Book", "Medical", "Clothing"].map((t) => <option key={t}>{t}</option>)}
+            </select>
+            <select 
+              value={statusFilter} 
+              onChange={(e) => setStatusFilter(e.target.value)} 
+              className="bg-white border border-dash-border rounded-xl text-[14px] font-bold px-5 py-2.5 focus:outline-none focus:border-[#4880FF] transition-all cursor-pointer"
+            >
+              <option value="All">All Status</option>
+              {["Completed", "Processing", "Rejected", "On Hold"].map((s) => <option key={s}>{s}</option>)}
+            </select>
+
+            <button className="text-[#4880FF] text-[14px] font-bold hover:underline flex items-center gap-2" onClick={() => { setStatusFilter("All"); setTypeFilter("All"); setSearch(""); }}>
+                <i className="fas fa-rotate-left"></i> Reset Filter
+            </button>
           </div>
-          <select value={typeFilter} onChange={(e) => setTypeFilter(e.target.value)} className="bg-[#F5F6FA] border border-gray-200 rounded-lg text-[13px] font-semibold px-4 py-2.5 focus:outline-none cursor-pointer">
-            <option value="All">Order Type</option>
-            {["Electric", "Book", "Medical", "Clothing"].map((t) => <option key={t}>{t}</option>)}
-          </select>
-          <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="bg-[#F5F6FA] border border-gray-200 rounded-lg text-[13px] font-semibold px-4 py-2.5 focus:outline-none cursor-pointer">
-            <option value="All">Order Status</option>
-            {["Completed", "Processing", "Rejected", "On Hold"].map((s) => <option key={s}>{s}</option>)}
-          </select>
-          <div className="ml-auto relative">
-            <i className="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
-            <input type="text" placeholder="Search orders..." value={search} onChange={(e) => setSearch(e.target.value)} className="pl-9 pr-4 py-2.5 bg-[#F5F6FA] border border-gray-200 rounded-lg text-[13px] focus:outline-none focus:border-[#4880FF]" />
+          
+          <div className="relative min-w-[300px]">
+            <i className="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+            <input 
+              type="text" 
+              placeholder="Search orders..." 
+              value={search} 
+              onChange={(e) => setSearch(e.target.value)} 
+              className="w-full pl-11 pr-4 py-2.5 bg-[#F5F6FA] border border-dash-border rounded-xl text-[14px] focus:outline-none focus:border-[#4880FF] transition-all" 
+            />
           </div>
         </div>
 
+        {/* Table Area */}
         <div className="overflow-x-auto">
           <table className="dashstack-table">
             <thead>
               <tr>
-                <th>ID</th><th>Name</th><th>Address</th><th>Date</th><th>Type</th><th>Status</th><th>Action</th>
+                <th>ID</th>
+                <th>Customer Name</th>
+                <th>Address</th>
+                <th>Date</th>
+                <th>Order Type</th>
+                <th>Status</th>
+                <th>Action</th>
               </tr>
             </thead>
             <tbody>
               {filtered.map((o, i) => (
-                <tr key={i}>
-                  <td className="text-[#4880FF] font-bold">#{o.id}</td>
-                  <td>{o.name}</td>
-                  <td className="opacity-60">{o.address}</td>
-                  <td className="opacity-60">{o.date}</td>
-                  <td>{o.type}</td>
+                <tr key={i} className="hover:bg-gray-50/50 transition-colors">
+                  <td className="font-bold text-[#4880FF]">#{o.id}</td>
+                  <td className="font-bold text-[#202224]">{o.name}</td>
+                  <td className="body-m">{o.address}</td>
+                  <td className="body-m">{o.date}</td>
+                  <td className="font-bold text-[#202224]">{o.type}</td>
                   <td><span className={statusStyle[o.status]}>{o.status}</span></td>
                   <td>
-                    <div className="flex items-center gap-2">
-                      <button className="w-8 h-8 flex items-center justify-center hover:bg-[#4880FF20] rounded-lg transition-colors"><i className="fas fa-eye text-[#4880FF] text-sm"></i></button>
-                      <button className="w-8 h-8 flex items-center justify-center hover:bg-[#4AD99120] rounded-lg transition-colors"><i className="fas fa-pen text-[#4AD991] text-sm"></i></button>
-                      <button className="w-8 h-8 flex items-center justify-center hover:bg-[#F93C6520] rounded-lg transition-colors"><i className="fas fa-trash text-[#F93C65] text-sm"></i></button>
+                    <div className="flex items-center gap-3">
+                      <button className="w-8 h-8 flex items-center justify-center bg-gray-50 hover:bg-[#4880FF] hover:text-white rounded-lg transition-all text-gray-400">
+                        <i className="fas fa-edit text-xs"></i>
+                      </button>
                     </div>
                   </td>
                 </tr>
               ))}
               {filtered.length === 0 && (
-                <tr><td colSpan={7} className="text-center py-10 text-gray-400">No orders found</td></tr>
+                <tr>
+                  <td colSpan={7} className="text-center py-20">
+                    <div className="flex flex-col items-center">
+                        <div className="w-16 h-16 bg-gray-50 rounded-full flex items-center justify-center mb-4">
+                            <i className="fas fa-search text-gray-200 text-2xl"></i>
+                        </div>
+                        <p className="text-gray-400 font-bold">No orders found matching your criteria</p>
+                    </div>
+                  </td>
+                </tr>
               )}
             </tbody>
           </table>
         </div>
 
-        <div className="flex items-center justify-between mt-6">
-          <p className="text-[13px] text-gray-400 font-semibold">Showing {filtered.length} of {orders.length} orders</p>
+        {/* Pagination Footer */}
+        <div className="flex flex-col sm:flex-row items-center justify-between mt-10 gap-4">
+          <p className="caption">Showing {filtered.length > 0 ? 1 : 0} to {filtered.length} of {filtered.length} entries</p>
           <div className="flex items-center gap-2">
-            {[1, 2, 3, "...", 10].map((p, i) => (
-              <button key={i} className={`w-8 h-8 rounded-lg text-[13px] font-bold transition-colors ${p === 1 ? "bg-[#4880FF] text-white" : "text-[#202224] opacity-60 hover:bg-[#F5F6FA]"}`}>{p}</button>
+            <button className="w-9 h-9 flex items-center justify-center border border-dash-border rounded-lg text-gray-400 hover:bg-gray-50 transition-all">
+                <i className="fas fa-chevron-left text-xs"></i>
+            </button>
+            {[1, 2, 3].map((p, i) => (
+              <button key={i} className={`w-9 h-9 rounded-lg text-sm font-bold transition-all ${p === 1 ? "bg-[#4880FF] text-white shadow-lg shadow-blue-500/20" : "bg-white border border-dash-border text-[#202224] hover:bg-gray-50"}`}>{p}</button>
             ))}
+            <button className="w-9 h-9 flex items-center justify-center border border-dash-border rounded-lg text-gray-400 hover:bg-gray-50 transition-all">
+                <i className="fas fa-chevron-right text-xs"></i>
+            </button>
           </div>
         </div>
       </div>
